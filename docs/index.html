@@ -138,6 +138,19 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .perf .wk,.perf .bk,.perf .btn,.perf .top,.perf .stage,.perf .sheet{box-shadow:none!important}
 .perf .wk{background:#fbfbfd!important}.perf .wk.a{background:var(--k2)!important}.perf .bk{background:#1b1f29!important}.perf .bk.a{background:var(--p2)!important}
 .perf .ov{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.wk.a{box-shadow:inset 0 -6px 14px rgba(var(--accrgb),.5),0 0 20px rgba(var(--accrgb),.5)}
+html[data-style=wood] .stage{background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0,rgba(0,0,0,.07) 2px,transparent 2px,transparent 9px),linear-gradient(#93623a,#5a381c);border:1px solid #3b2410;border-top:5px solid var(--felt);box-shadow:0 14px 34px rgba(60,30,10,.4),inset 0 1px 0 rgba(255,220,170,.35)}
+html[data-style=wood] .stage::before{box-shadow:inset 0 0 0 1px rgba(255,220,170,.25),inset 0 0 30px rgba(0,0,0,.3)}
+html[data-style=wood] .pedal{background:linear-gradient(90deg,#f0d98a,#b8892a);color:#4a3210;box-shadow:inset 0 1px 0 #fff3c4,0 3px 0 #7a5a16,0 8px 12px rgba(0,0,0,.35)}
+html[data-style=glass] .top{background:var(--t1);background:color-mix(in srgb,var(--t1) 55%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html[data-style=glass] .btn:not(.on):not(.snd){background:var(--b1);background:color-mix(in srgb,var(--b1) 60%,transparent);border:1px solid rgba(255,255,255,.5);box-shadow:0 4px 14px rgba(30,50,90,.12)}
+html[data-style=glass] .stage{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.5);border-top:5px solid var(--felt)}
+html[data-style=glass] body{background:radial-gradient(520px 380px at 12% 18%,rgba(var(--accrgb),.3),transparent 70%),radial-gradient(540px 400px at 90% 80%,rgba(255,150,200,.28),transparent 70%),linear-gradient(var(--bg1),var(--bg2))}
+.perf .top,.perf .stage{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#tour{position:fixed;inset:0;z-index:90;display:none}#tour.on{display:block}
+#ring{position:absolute;border-radius:14px;border:2px solid var(--acc);box-shadow:0 0 0 9999px rgba(10,15,30,.62);transition:all .25s}
+#tip{position:absolute;width:290px;background:var(--t1);color:var(--ink);padding:14px 16px;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.4);font:600 14px/1.45 'Manrope',sans-serif}
+#tip p{margin:0 0 12px}#tip .tr{display:flex;gap:8px;justify-content:flex-end}
 </style>
 </head>
 <body class="boot">
@@ -164,9 +177,10 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opa
 <div class="grid mg" data-show="s">
 <button class="btn" id="m_ln" data-t="g"></button><button class="btn" id="m_rh" data-t="p"></button><button class="btn" id="m_rv" data-t="s"></button><button class="btn" id="m_ly" data-t="s"></button><button class="btn" id="m_tc" data-t="p"></button><button class="btn" id="m_lb" data-t="p"></button><button class="btn" id="m_sz" data-t="p"></button>
 <button class="btn" id="m_sv" data-t="g"><i></i>SAVE TAKE</button><button class="btn" id="m_ns" data-t="g"></button><button class="btn" id="m_ds" data-t="g"><i></i>DELETE SONG</button><button class="btn" id="m_ex" data-t="g"><i></i>EXPORT MIDI</button><button class="btn" id="m_sp" data-t="s"></button><button class="btn" id="m_tr" data-t="s"></button><button class="btn" id="m_tn" data-t="s"></button><button class="btn" id="m_ts" data-t="p"></button><button class="btn" id="m_ci" data-t="p"></button>
-<button class="btn" data-t="l" data-th="ocean"><i class="sw" style="background:#2f6bff"></i>OCEAN</button><button class="btn" data-t="l" data-th="royal"><i class="sw" style="background:#c9962f"></i>ROYAL GOLD</button><button class="btn" data-t="l" data-th="rose"><i class="sw" style="background:#e0457b"></i>ROSE</button><button class="btn" data-t="l" data-th="emerald"><i class="sw" style="background:#12a37f"></i>EMERALD</button><button class="btn" data-t="l" data-th="midnight"><i class="sw" style="background:#2b3170"></i>MIDNIGHT</button><button class="btn" id="m_pf" data-t="p"></button><button class="btn" id="m_two" data-t="p"></button><button class="btn" id="m_r2" data-t="p"></button><button class="btn" id="m_im" data-t="g"><i></i>IMPORT MIDI SONG</button><button class="btn" id="m_ea" data-t="g"><i></i>SHARE AUDIO (WAV)</button>
+<button class="btn" data-t="l" data-th="ocean"><i class="sw" style="background:#2f6bff"></i>OCEAN</button><button class="btn" data-t="l" data-th="royal"><i class="sw" style="background:#c9962f"></i>ROYAL GOLD</button><button class="btn" data-t="l" data-th="rose"><i class="sw" style="background:#e0457b"></i>ROSE</button><button class="btn" data-t="l" data-th="emerald"><i class="sw" style="background:#12a37f"></i>EMERALD</button><button class="btn" data-t="l" data-th="midnight"><i class="sw" style="background:#2b3170"></i>MIDNIGHT</button><button class="btn" data-t="l" data-st="classic">CLASSIC STYLE</button><button class="btn" data-t="l" data-st="glass">GLASS STYLE</button><button class="btn" data-t="l" data-st="wood">WOOD STYLE</button><button class="btn" id="m_tu" data-t="p">TUTORIAL</button><button class="btn" id="m_pf" data-t="p"></button><button class="btn" id="m_two" data-t="p"></button><button class="btn" id="m_r2" data-t="p"></button><button class="btn" id="m_im" data-t="g"><i></i>IMPORT MIDI SONG</button><button class="btn" id="m_ea" data-t="g"><i></i>SHARE AUDIO (WAV)</button>
 <button class="btn" id="m_x" data-t="*"><i></i>CLOSE</button>
 </div><div class="note">Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0). Other instruments: FluidR3 GM soundfont via gleitz/midi-js-soundfonts (CC BY 3.0). <a href="privacy.html" style="color:inherit">Privacy policy</a></div></div></div>
+<div id="tour"><div id="ring"></div><div id="tip"><p id="tt"></p><div class="tr"><button class="btn" id="tskip">SKIP</button><button class="btn on" id="tnext">NEXT</button></div></div></div>
 <input type="file" id="mf" accept=".mid,.midi,audio/midi" hidden>
 <script>
 (function(){
@@ -282,7 +296,7 @@ const V={
 };
 V.harp={n:'HARP',sf:'orchestral_harp',o:V.guitar.o};V.vibes={n:'VIBRAPHONE',sf:'vibraphone',o:V.bells.o};V.choir={n:'CHOIR',sf:'choir_aahs',lp:1,o:V.strings.o};V.violin={n:'VIOLIN',sf:'violin',lp:1,o:V.strings.o};V.flute={n:'FLUTE',sf:'flute',lp:1,o:V.organ.o};
 let voice='piano',oct=3,sustain=false,down=false;
-const PT={},PX={};try{const c=JSON.parse(localStorage.getItem('rossum_cfg')||'{}');vk=c.vk||0;rv=c.rv==null?0:c.rv;lyr=c.lyr||'';touch=c.touch?1:0;if(c.voice&&V[c.voice])voice=c.voice;if(c.lbl)document.body.classList.add('lbl');if(c.vol!=null)$('vol').value=c.vol;spl=c.spl||'';ts=c.ts||4;ci=c.ci?1:0;tn=c.tn==null?1:c.tn;tr=c.tr||0;perf=c.perf?1:0;if(perf)document.body.classList.add('perf');if(c.th)document.documentElement.dataset.theme=c.th;}catch(e){}
+const PT={},PX={};try{const c=JSON.parse(localStorage.getItem('rossum_cfg')||'{}');vk=c.vk||0;rv=c.rv==null?0:c.rv;lyr=c.lyr||'';touch=c.touch?1:0;if(c.voice&&V[c.voice])voice=c.voice;if(c.lbl)document.body.classList.add('lbl');if(c.vol!=null)$('vol').value=c.vol;spl=c.spl||'';ts=c.ts||4;ci=c.ci?1:0;tn=c.tn==null?1:c.tn;tr=c.tr||0;perf=c.perf?1:0;if(perf)document.body.classList.add('perf');if(c.th)document.documentElement.dataset.theme=c.th;if(c.st)document.documentElement.dataset.style=c.st;}catch(e){}
 const act=new Map();
 let recording=false,playing=false,take=[],t0=0,timers=[],pbSus=false;
 let lnT=0,lnM=0,lnD=false;function lnFlush(){lnT=0;$('ln').textContent=lnD?DRUMS[lnM%6]:nm(lnM);chordShow();}
@@ -451,7 +465,7 @@ const RH=[{n:'OFF'},{n:'POP',p:'KhShKhSh'},{n:'ROCK',p:'KhShKKSh'},{n:'DISCO',p:
 function rhOn(){clearInterval(rhI);rhI=null;if(!rhP)return;init();rhS=0;const p=RH[rhP].p;
  const f=()=>{const c=p[rhS++%p.length];if(c==='K'||c==='B')drum(36);if(c==='S'||c==='B')drum(37);if(c==='K'||c==='S'||c==='h')drum(38);if(c==='o')drum(39);};f();rhI=setInterval(f,30000/bpm);}
 $('m_rh').onclick=()=>{rhP=(rhP+1)%RH.length;rhOn();mt();};
-function saveCfg(){try{localStorage.setItem('rossum_cfg',JSON.stringify({vk,rv,lyr,touch,voice,lbl:document.body.classList.contains('lbl'),vol:+$('vol').value,spl,ts,ci,tn,tr,th:document.documentElement.dataset.theme||'ocean',perf}));}catch(e){}}
+function saveCfg(){try{localStorage.setItem('rossum_cfg',JSON.stringify({vk,rv,lyr,touch,voice,lbl:document.body.classList.contains('lbl'),vol:+$('vol').value,spl,ts,ci,tn,tr,th:document.documentElement.dataset.theme||'ocean',perf,st:document.documentElement.dataset.style||'classic'}));}catch(e){}}
 const TN=[{n:'WARM',l:4,h:-5},{n:'NORMAL',l:0,h:0},{n:'BRIGHT',l:-2,h:5}],TRO=[0,1,2,3,4,5,6,-6,-5,-4,-3,-2,-1];
 function applyTone(){if(loN){const q=TN[perf?1:tn];loN.gain.value=q.l;hiN.gain.value=q.h;}}
 $('m_sp').onclick=()=>{const o=['','bass','strings','organ','guitar'];spl=o[(o.indexOf(spl)+1)%o.length];mt();};
@@ -466,11 +480,26 @@ let wl=null;const keepAwake=async()=>{try{if(navigator.wakeLock&&!wl){wl=await n
 addEventListener('pointerdown',keepAwake,{once:true});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!wl)keepAwake();});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelector('.mg').dataset.show=b.dataset.s;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));});
 $('vb').addEventListener('click',()=>setTimeout(()=>{const v=V[voice];if(ac&&v.sf)loadSF(v.sf,v.lp);},0));
-function updTh(){const t=document.documentElement.dataset.theme||'ocean';document.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===t));}
+function updTh(){const t=document.documentElement.dataset.theme||'ocean';document.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===t));const y=document.documentElement.dataset.style||'classic';document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',b.dataset.st===y));}
 document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.th;updTh();saveCfg();});
 $('m_two').onclick=()=>{document.body.classList.toggle('two');if(document.body.classList.contains('two')&&L.run)Lstop();mt();setTimeout(()=>{lay();uw();},0);};
 $('m_r2').onclick=()=>{R2=R2%3+1;uw();mt();};
 $('m_pf').onclick=()=>{perf=perf?0:1;document.body.classList.toggle('perf',!!perf);if(perf){rv=0;if(wetG)wetG.gain.value=0;try{master.disconnect(cvN)}catch(e){}}applyTone();mt();};
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.style=b.dataset.st;updTh();saveCfg();});
+const TOUR=[['#rail','Tap the keys to play. Slide your finger across them for a glissando.'],['#pedal','Hold the SUSTAIN PEDAL with your thumb so notes keep ringing while you play with your other hand.'],['#minirow','Drag the blue window to move along the keyboard. Use \u2212 and + to show fewer or more keys.'],['#sndb','Pick an instrument here: real grand piano, strings, organ, guitar and more.'],['#lrn','LEARN: falling notes wait for you to play them. Earn stars, or import your own MIDI song from the menu.'],['#rec','Record yourself, then press play. Your sustain pedal is recorded too.'],['#mn','The menu has themes, styles, two rows, rhythms, tone and more. Enjoy Coronote!']];
+let tI=0;
+function tourShow(){const[q,t]=TOUR[tI],el=document.querySelector(q),r=el.getBoundingClientRect(),g=$('ring'),p=$('tip');
+ g.style.left=(r.left-6)+'px';g.style.top=(r.top-6)+'px';g.style.width=(r.width+12)+'px';g.style.height=(r.height+12)+'px';
+ $('tt').textContent=t;$('tnext').textContent=tI===TOUR.length-1?'DONE':'NEXT';
+ const w=p.offsetWidth,h=p.offsetHeight;
+ p.style.left=(r.width>innerWidth*.6?(innerWidth-w)/2:Math.max(10,Math.min(innerWidth-w-10,r.left)))+'px';
+ p.style.top=(r.height>innerHeight*.5?r.top+r.height/2-h/2:r.top>innerHeight/2?Math.max(10,r.top-h-14):Math.min(innerHeight-h-10,r.bottom+14))+'px';}
+function tourStart(){tI=0;$('tour').classList.add('on');tourShow();}
+function tourEnd(){$('tour').classList.remove('on');try{localStorage.setItem('coronote_tour','1');}catch(e){}}
+$('tnext').onclick=()=>{if(++tI>=TOUR.length)tourEnd();else tourShow();};
+$('tskip').onclick=tourEnd;
+$('m_tu').onclick=()=>{$('menu').classList.remove('on');tourStart();};
+setTimeout(()=>{try{if(!localStorage.getItem('coronote_tour'))tourStart();}catch(e){}},rm?800:4000);
 $('m_im').onclick=()=>$('mf').click();
 $('mf').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
  try{const nt=melody(parseMidi(await f.arrayBuffer()));if(nt.length<4)throw new Error('short');const g={n:f.name.replace(/\.[^.]+$/,'').slice(0,18).toUpperCase(),notes:nt};SONGS.push(g);addPick(g,SONGS.length-1);
