@@ -44,6 +44,7 @@ JAVA
 M=android/app/src/main/AndroidManifest.xml
 sed -i 's/android:launchMode="singleTask"/android:launchMode="singleTask" android:screenOrientation="landscape"/' $M
 grep -q screenOrientation $M || echo "WARNING: could not lock landscape"
+sed -i 's#</manifest>#    <uses-permission android:name="android.permission.VIBRATE" />\n</manifest>#' $M
 if ! command -v convert >/dev/null 2>&1 && ! command -v magick >/dev/null 2>&1; then
   sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
 fi
