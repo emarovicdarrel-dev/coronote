@@ -607,7 +607,7 @@ $('q_rec').onclick=()=>{closeQ();tabGo('g');};$('q_set').onclick=()=>{closeQ();t
 const stp=n=>rail.scrollTo({left:rail.scrollLeft+n*W,behavior:'smooth'});
 $('n_l').onclick=()=>stp(-1);$('n_ll').onclick=()=>stp(-7);$('n_r').onclick=()=>stp(1);$('n_rr').onclick=()=>stp(7);
 function updLy(){const y=document.documentElement.dataset.layout||'studio';document.querySelectorAll('[data-ly]').forEach(b=>b.classList.toggle('on',b.dataset.ly===y));}
-function applyLayout(){if(isSt())$('navmid').appendChild($('mini'));else $('minirow').insertBefore($('mini'),$('zi'));uw();}
+function applyLayout(){if(isSt())$('navmid').appendChild($('mini'));else $('minirow').insertBefore($('mini'),$('zi'));try{uw();}catch(e){}}
 document.querySelectorAll('[data-ly]').forEach(b=>b.onclick=()=>{document.documentElement.dataset.layout=b.dataset.ly;applyLayout();updLy();saveCfg();setTimeout(()=>{calcW();lay();uw();},60);});
 applyLayout();relabel();updLy();setTimeout(()=>{calcW();lay();uw();},80);
 $('m_im').onclick=()=>$('mf').click();
