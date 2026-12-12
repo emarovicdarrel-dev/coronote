@@ -11,9 +11,11 @@ Play a beautiful grand piano anywhere, with real recorded sounds and a keyboard 
 
 PLAY
 - Real grand piano recordings, plus electric piano, organ, strings, guitar, harp, vibraphone, choir, violin, flute, bass and more
-- 61 keys with zoom: show as few as 5 keys or as many as 21
+- Full 88-key piano range with zoom: show as few as 5 keys or as many as 36
 - Two-row keyboard for both hands, with a sustain pedal you hold with your thumb
 - Slide your finger across the keys for glissandos
+- Chords mode: one tap plays a whole chord
+- Pictures for every instrument, rainbow keys and five colour themes
 - Split keyboard, layer two sounds, transpose, tone control and reverb
 - Chord names appear as you play
 - Works offline
